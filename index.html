@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบจัดการอู่ซ่อมรถ | Mechanic Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Prompt) -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        theme: {
+                            bg: '#0f0508', /* พื้นหลังสีดำอมแดงเข้ม */
+                            card: '#1a0b12', /* สีการ์ด */
+                            pink: '#ff2a7f', /* สีชมพูหลัก */
+                            red: '#e60000', /* สีแดงหลัก */
+                            text: '#f1f1f1',
+                            muted: '#a3a3a3'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { 
+            font-family: 'Prompt', sans-serif; 
+            background-color: #0f0508;
+            color: #f1f1f1;
+        }
+        /* พื้นหลังส่วน Hero */
+        .hero-bg {
+            background: linear-gradient(to bottom, rgba(15, 5, 8, 0.7), rgba(15, 5, 8, 1)), 
+                        url('https://images.unsplash.com/photo-1542282088-fe8426682b8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            background-attachment: fixed;
+        }
+        /* Custom Scrollbar ให้เข้าธีม */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f0508; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #ff2a7f, #e60000); border-radius: 4px; }
+        
+        /* Tab transition */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: slideUp 0.4s ease forwards; }
+        @keyframes slideUp { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        /* ตกแต่งตาราง */
+        .custom-table tr:hover td { background-color: rgba(255, 42, 127, 0.1); }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-theme-bg/90 backdrop-blur-md border-b border-theme-pink/30 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer group">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-theme-pink to-theme-red flex items-center justify-center shadow-[0_0_15px_rgba(255,42,127,0.5)] group-hover:shadow-[0_0_25px_rgba(255,42,127,0.8)] transition">
+                            <i class="fa-solid fa-wrench text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="font-bold text-xl tracking-wider text-white block uppercase">Mechanic <span class="text-transparent bg-clip-text bg-gradient-to-r from-theme-pink to-theme-red">Garage</span></span>
+                            <span class="text-xs text-theme-pink tracking-widest uppercase">Rule & Regulation</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-white hover:text-theme-pink transition duration-300 font-medium">หน้าแรก</a>
+                    <a href="#rules" class="text-theme-muted hover:text-theme-pink transition duration-300 font-medium">กฎระเบียบทั้งหมด</a>
+                    <button class="bg-gradient-to-r from-theme-pink to-theme-red text-white px-6 py-2 rounded-full font-bold hover:shadow-[0_0_15px_rgba(230,0,0,0.6)] transition-all flex items-center gap-2 transform hover:scale-105">
+                        <i class="fa-brands fa-discord"></i> ติดต่อแอดมิน
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-bg py-28 px-6 text-center relative">
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span class="px-4 py-1 rounded-full bg-theme-pink/20 text-theme-pink border border-theme-pink/50 text-sm font-bold mb-6 inline-block">
+                อัปเดตล่าสุด: กฎ SUMMER 4.0
+            </span>
+            <h1 class="text-5xl md:text-6xl font-black mb-6 text-white leading-tight uppercase tracking-tight">
+                ศูนย์รวมข้อมูล <br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-theme-pink via-red-500 to-theme-red">อู่ซ่อมรถและรถประมูล</span>
+            </h1>
+            <p class="text-lg md:text-xl text-theme-muted mb-10 max-w-2xl mx-auto font-light">
+                รวบรวมกฎระเบียบการทำงานของช่าง เงื่อนไขการผ่อนรถ และกฎการประมูลรถอย่างเป็นทางการ โปรดศึกษาและปฏิบัติตามอย่างเคร่งครัดเพื่อความเป็นระเบียบ
+            </p>
+            <a href="#rules" class="inline-block border-2 border-theme-pink text-theme-pink hover:bg-theme-pink hover:text-white px-8 py-3 rounded-full font-bold transition-all duration-300">
+                อ่านกฎระเบียบ <i class="fa-solid fa-arrow-down ml-2"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content (Rules Tabs) -->
+    <section id="rules" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full flex-grow">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-white mb-2 uppercase tracking-wide">หมวดหมู่ <span class="text-theme-pink">กฎระเบียบ</span></h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-theme-pink to-theme-red mx-auto rounded-full mb-4"></div>
+            <p class="text-theme-muted">คลิกเลือกหมวดหมู่ด้านล่างเพื่อดูรายละเอียด</p>
+        </div>
+
+        <!-- Tab Buttons -->
+        <div class="flex flex-wrap justify-center gap-3 md:gap-4 mb-10">
+            <button onclick="openTab('tab-mechanic')" class="tab-btn active bg-gradient-to-r from-theme-pink to-theme-red text-white px-6 py-3 md:px-8 md:py-4 rounded-xl font-bold shadow-lg transition-all flex items-center gap-3 border border-transparent transform scale-105">
+                <i class="fa-solid fa-user-gear text-xl"></i> กฎระเบียบช่าง
+            </button>
+            <button onclick="openTab('tab-installment')" class="tab-btn bg-theme-card text-theme-muted px-6 py-3 md:px-8 md:py-4 rounded-xl font-bold shadow-md transition-all hover:bg-gray-800 hover:text-white flex items-center gap-3 border border-gray-800 hover:border-theme-pink/50">
+                <i class="fa-solid fa-file-invoice-dollar text-xl"></i> การผ่อนรถ
+            </button>
+            <button onclick="openTab('tab-auction')" class="tab-btn bg-theme-card text-theme-muted px-6 py-3 md:px-8 md:py-4 rounded-xl font-bold shadow-md transition-all hover:bg-gray-800 hover:text-white flex items-center gap-3 border border-gray-800 hover:border-theme-red/50">
+                <i class="fa-solid fa-car-burst text-xl"></i> กฎรถประมูล
+            </button>
+        </div>
+
+        <!-- ==================== TAB 1: กฎระเบียบช่าง ==================== -->
+        <div id="tab-mechanic" class="tab-content active">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- คุณสมบัติ -->
+                <div class="bg-theme-card p-8 rounded-2xl border-t-4 border-theme-pink relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
+                        <i class="fa-solid fa-clipboard-user text-8xl text-theme-pink"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                        <span class="bg-theme-pink/20 text-theme-pink p-2 rounded-lg"><i class="fa-solid fa-check-double"></i></span> 
+                        คุณสมบัติของช่าง
+                    </h3>
+                    <ul class="space-y-4 text-theme-muted">
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-play text-theme-pink text-xs mt-1.5"></i> <span>ช่างทุกคนต้องปฏิบัติตามกฎระเบียบและมีความรับผิดชอบต่องานที่ได้รับมอบหมาย</span></li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-play text-theme-pink text-xs mt-1.5"></i> <span>ต้องมีอายุ <strong>18 ปีขึ้นไป</strong> (หากต่ำกว่าจะพิจารณาเป็นรายบุคคล)</span></li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-play text-theme-pink text-xs mt-1.5"></i> <span>ต้องไม่มีอคติในการปฏิบัติงาน และต้องเป็นกลางกับทุกฝ่าย</span></li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-play text-theme-pink text-xs mt-1.5"></i> <span>มีความอดทนสูง รับแรงกดดันได้ และควบคุมอารมณ์ตัวเองได้</span></li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-play text-theme-pink text-xs mt-1.5"></i> <span>ต้องอ่านกฎประเทศ และกฎระเบียบอู่ และปฏิบัติตามอย่างเคร่งครัด</span></li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-play text-theme-pink text-xs mt-1.5"></i> <span>ต้องไม่มีประวัติ <strong>โดนแบนร้ายแรง</strong> มาก่อน</span></li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-play text-theme-pink text-xs mt-1.5"></i> <span>พูดจาสุภาพ <strong class="text-theme-red">ห้าม TOXIC</strong> กับลูกค้า และเพื่อนร่วมงาน</span></li>
+                    </ul>
+                </div>
+
+                <!-- กฎระเบียบและบทลงโทษ -->
+                <div class="bg-theme-card p-8 rounded-2xl border-t-4 border-theme-red relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
+                        <i class="fa-solid fa-gavel text-8xl text-theme-red"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                        <span class="bg-theme-red/20 text-theme-red p-2 rounded-lg"><i class="fa-solid fa-triangle-exclamation"></i></span> 
+                        ข้อห้ามและบทลงโทษ
+                    </h3>
+                    <ul class="space-y-4 text-theme-muted">
+                        <li class="flex items-start gap-3 bg-red-950/30 p-3 rounded-lg border border-red-900/50">
+                            <i class="fa-solid fa-ban text-theme-red mt-1"></i> 
+                            <div><strong class="text-theme-red">ห้าม</strong> ขายของต่ำกว่าราคากลางที่กำหนด <span class="text-xs block text-theme-pink mt-1">(โทษ: ใบแดง ปลดทันที)</span></div>
+                        </li>
+                        <li class="flex items-start gap-3 bg-red-950/30 p-3 rounded-lg border border-red-900/50">
+                            <i class="fa-solid fa-ban text-theme-red mt-1"></i> 
+                            <div><strong class="text-theme-red">ห้าม</strong> ทุจริตภายในอู่ หากจับได้มีโทษร้ายแรง <span class="text-xs block text-theme-pink mt-1">(เช่น ตุนของไว้ใช้เอง)</span></div>
+                        </li>
+                        <li class="flex items-start gap-3 bg-red-950/30 p-3 rounded-lg border border-red-900/50">
+                            <i class="fa-solid fa-ban text-theme-red mt-1"></i> 
+                            <div><strong class="text-theme-red">ห้าม</strong> ช่างรับเคสทำสัญญาผ่อนรถแล้วหนี ปิด หรือทุจริต <span class="text-xs block text-theme-pink mt-1">(โทษร้ายแรง/ปลด)</span></div>
+                        </li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-circle-xmark text-theme-red mt-1"></i> <span><strong class="text-theme-red">ห้าม</strong> เก็บเงินค่าสัญญาเกินกว่าที่กำหนด</span></li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-circle-exclamation text-yellow-500 mt-1"></i> <span>ช่างต้องมีเวลาเข้าเวร ไม่หายเกิน 3 วัน โดยไม่บอกสาเหตุ (โทษ: ปลด)</span></li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-circle-exclamation text-yellow-500 mt-1"></i> <span>หากทำผิดโทษวินัยเกิน 3 ครั้ง จะโดนปลดออกทันที</span></li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-circle-exclamation text-yellow-500 mt-1"></i> <span>ช่างจะต้องสวมเครื่องแบบช่างขณะเข้าเวรทุกครั้ง</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 2: เงื่อนไขการผ่อนรถ ==================== -->
+        <div id="tab-installment" class="tab-content">
+            <div class="bg-theme-card p-6 md:p-8 rounded-2xl border border-gray-800 shadow-[0_10px_30px_rgba(255,42,127,0.05)]">
+                <h3 class="text-2xl font-bold text-white mb-8 flex items-center gap-3 border-b border-gray-800 pb-4">
+                    <span class="bg-gradient-to-br from-theme-pink to-theme-red text-white p-2 rounded-lg shadow-lg"><i class="fa-solid fa-file-signature"></i></span> 
+                    ระเบียบและเงื่อนไขการผ่อนรถ
+                </h3>
+                <div class="overflow-x-auto rounded-xl border border-gray-800">
+                    <table class="w-full text-left text-sm text-theme-muted custom-table">
+                        <thead class="text-xs text-white uppercase bg-gray-900 border-b border-theme-pink/50">
+                            <tr>
+                                <th class="px-6 py-4 w-16 text-center">ข้อ</th>
+                                <th class="px-6 py-4">รายละเอียดกฎข้อบังคับ</th>
+                                <th class="px-6 py-4 w-48 text-center bg-gray-800/50">หมายเหตุ / ปลายทางเงิน</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-800">
+                            <tr class="transition">
+                                <td class="px-6 py-5 font-bold text-center text-theme-pink">1</td>
+                                <td class="px-6 py-5">ค่าเปิดสัญญาผ่อนรถราคา 100,000 โดยจะแบ่งจ่าย ระหว่างคนปล่อยผ่อน และ คนผ่อน คนละครึ่ง (50/50)<br><span class="text-theme-red text-xs mt-1 inline-block">* ไม่สามารถขอเงินคืนได้ในทุกกรณี</span></td>
+                                <td class="px-6 py-5 text-center font-bold text-green-400 bg-gray-900/30">เงินตรงนี้เข้าบัญชีอู่</td>
+                            </tr>
+                            <tr class="transition">
+                                <td class="px-6 py-5 font-bold text-center text-theme-pink">2</td>
+                                <td class="px-6 py-5">กรณีที่คนผ่อนจ่ายค่างวดล่าช้า หากขาดการชำระงวดเกินระยะเวลาที่ตกลงกัน ผู้รับผิดชอบต้องพูดคุยหาทางออกก่อน หากไม่สามารถติดต่อคนผ่อนได้ ภายในระยะเวลา 24 ชั่วโมง อู่ขอสงวนสิทธิ์ส่งรถคืนเจ้าของหรือคนปล่อยผ่อน<br><span class="text-theme-red text-xs mt-1 inline-block">* ส่วนเงินที่ชำระออกมาก่อนหน้านี้จะไม่สามารถขอคืนได้ทุกกรณี</span></td>
+                                <td class="px-6 py-5 text-center text-gray-500 bg-gray-900/30">-</td>
+                            </tr>
+                            <tr class="transition">
+                                <td class="px-6 py-5 font-bold text-center text-theme-pink">3</td>
+                                <td class="px-6 py-5">กรณีที่เกิดการผิดสัญญา หรือ บิด อู่จะส่งมอบรถคืนเจ้าของหรือผู้ปล่อยผ่อนทันที</td>
+                                <td class="px-6 py-5 text-center text-gray-500 bg-gray-900/30">-</td>
+                            </tr>
+                            <tr class="transition">
+                                <td class="px-6 py-5 font-bold text-center text-theme-pink">4</td>
+                                <td class="px-6 py-5">ค่าแรงช่างผู้รับผิดชอบเคสการผ่อนรถ <span class="text-white font-bold">กำหนดอัตราเหมาจ่าย 50,000 ต่อ 1 เคส</span> ชำระครั้งเดียวต่อสัญญา ไม่ขึ้นอยู่กับจำนวนงวดการผ่อนและไม่สามารถขอคืนได้ในทุกกรณี</td>
+                                <td class="px-6 py-5 text-center font-bold text-blue-400 bg-gray-900/30">เงินส่วนนี้ช่างผู้รับเคสได้</td>
+                            </tr>
+                            <tr class="transition">
+                                <td class="px-6 py-5 font-bold text-center text-theme-pink">5</td>
+                                <td class="px-6 py-5">เพื่อป้องกันการนำรถไปขายก่อนหมดสัญญาผ่อน คนผ่อนจะได้รับใบในรูปแบบ "บัตรเช่ารถ" ซึ่งถ้าผ่อนเป็นหลายงวด คนผ่อนจะต้องกำหนดวันเวลาที่ชำระในแต่ละงวดให้ชัดเจน การตกลงเวลาผ่อนชำระในแต่ละงวดมีความสำคัญมาก อู่จะไม่รับผิดชอบใดๆทั้งสิ้น เนื่องจากวันเวลาที่กำหนดชำระงวด คนผ่อนเป็นคนเลือกเอง</td>
+                                <td class="px-6 py-5 text-center text-gray-500 bg-gray-900/30">-</td>
+                            </tr>
+                            <tr class="transition">
+                                <td class="px-6 py-5 font-bold text-center text-theme-pink">6</td>
+                                <td class="px-6 py-5">คนผ่อนต้องโอนเงินผ่านอู่เท่านั้น หากมีการชำระเงินนอกเหนือจากผ่านอู่แล้วเกิดปัญหา อู่จะไม่รับผิดชอบทุกกรณี</td>
+                                <td class="px-6 py-5 text-center text-gray-500 bg-gray-900/30">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 3: กฎรถประมูล (แบ่งหมวดหมู่ชัดเจน) ==================== -->
+        <div id="tab-auction" class="tab-content">
+            
+            <!-- Alert พิเศษ -->
+            <div class="bg-gradient-to-r from-red-900 to-red-950 border border-theme-red rounded-xl p-4 mb-8 text-center shadow-[0_0_20px_rgba(230,0,0,0.3)]">
+                <i class="fa-solid fa-triangle-exclamation text-theme-red text-2xl mb-2"></i>
+                <h4 class="text-white font-bold text-lg">ประกาศสำคัญ</h4>
+                <p class="text-red-200 text-sm">การกระทำใดๆ ที่เกี่ยวข้องกับรถประมูล หากมีข้อพิพาท <strong class="text-white">"คำตัดสินของ ADMIN ถือเป็นที่สิ้นสุด"</strong></p>
+            </div>
+
+            <!-- หมวดหมู่ที่ 1: ข้อควรรู้เกี่ยวกับรถประมูล -->
+            <div class="mb-8 relative pl-4 md:pl-8">
+                <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-theme-pink to-transparent rounded-full"></div>
+                <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+                    <span class="text-theme-pink"><i class="fa-solid fa-circle-info"></i></span> 
+                    หมวดหมู่: ข้อควรรู้ทั่วไป (รถประมูล)
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-theme-card p-5 rounded-xl border border-gray-800 hover:border-theme-pink/30 transition">
+                        <div class="text-theme-pink font-bold text-lg mb-2"><i class="fa-solid fa-users-slash"></i> การถือครอง</div>
+                        <ul class="space-y-2 text-sm text-theme-muted list-disc list-inside">
+                            <li><strong class="text-white">ห้ามเทรดรถประมูลนอกเหนือจากคนในแก๊ง</strong> (ฝ่าฝืนโทษยึดรถทุกกรณี)</li>
+                            <li>รถประมูลไม่สามารถให้บุคคลอื่นหรือแก๊งอื่นเช่าได้ ทุกกรณี</li>
+                            <li>แต่ละแก๊งถือรถประมูลได้สูงสุด 4 คัน (ยกเว้นแก๊งมีบ้านได้เพิ่มตาม LV)</li>
+                            <li>รถส่วนตัวที่เอาใส่ Slots แก๊งจะเสียค่าใช้จ่าย 5M ทั้งเข้าและออก</li>
+                        </ul>
+                    </div>
+                    <div class="bg-theme-card p-5 rounded-xl border border-gray-800 hover:border-theme-pink/30 transition">
+                        <div class="text-theme-pink font-bold text-lg mb-2"
